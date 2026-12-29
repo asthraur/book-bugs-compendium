@@ -1,0 +1,53 @@
+.search-results-container {
+
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+
+    gap: 10px 10px;
+    margin-top: 10px;
+
+    overflow: scroll;
+    scrollbar-width: none;
+}
+
+.search-result {
+    background-color: var(--dusty-green);
+
+    display: flex;
+
+    padding: 20px 10px;
+
+    border-radius: 5px;
+    border: 1px solid var(--pine-green);
+
+}
+
+.info-tags-container-overview {
+    margin-top: 20px;
+    height: 70px;
+    display: flex;
+    flex-wrap: wrap;
+    overflow: hidden;
+}
+
+
+.search-result-info {
+    color: var(--pine-green);
+
+    padding-left: 10px;
+}
+
+.info-heading {
+    font-family: Uncial Antiqua;
+    font-size: 24px;
+    font-weight: bold;
+    display: -webkit-box;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 3;
+    line-clamp: 3;
+    overflow: hidden;
+}
+
+.info-link {
+    text-decoration: underline;
+}

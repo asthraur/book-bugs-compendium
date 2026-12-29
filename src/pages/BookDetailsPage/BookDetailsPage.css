@@ -1,0 +1,96 @@
+.book-details-container{
+    display: flex;
+    
+    margin-left: 30px;
+    padding-top: 20px;
+    overflow: hidden;
+
+}
+
+.book-cover-focus{
+    height: 300px;
+    margin-top: 80px;
+
+    border-radius: 0px 10px 10px 0px;
+    filter: drop-shadow(8px 8px 8px  rgba(103, 96, 44));
+}
+
+.details-text{
+    background-color: rgba(242, 181, 0, 0.2);
+
+    display: flex;
+    flex-direction: column;
+    
+    flex-grow: 1;
+    overflow: scroll;
+    scrollbar-width: none;
+    gap: 10px;
+
+    margin-left: 30px;
+    margin-right: 60px;
+    padding: 20px;
+
+    border-radius: 5px;
+    border: 2px solid var(--dusty-green);
+}
+
+.details-title{
+    color: var(--pine-green);
+    font-family: Uncial Antiqua;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.details-author{
+    color: var(--pine-green);
+    font-size: 25px;
+    text-decoration: underline;
+}
+
+.normal-text{
+    font-size: 15px;
+    line-height: 25px;
+}
+
+.details-subheading{
+    border-top: 1px solid var(--pine-green);
+
+    color: var(--pine-green);
+
+    font-weight: bold;
+    font-size: 15px;
+    line-height: 35px;
+
+    margin-right: 10px;
+}
+
+.info-tags-container-focus {
+
+  display: flex;
+  flex-wrap: wrap;
+  
+}
+
+.other-books-container{
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+
+.toggle-button{
+    background-color: transparent;
+    color: var(--pine-green);
+
+    padding-left: 0;
+
+    width: fit-content;
+    
+    font-size: 15px;
+    font-weight: bold;
+
+    border-radius: 10px;
+}
+
+.toggle-button:hover{
+    background-color: var(--dusty-green);
+}

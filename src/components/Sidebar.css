@@ -1,0 +1,24 @@
+.sidebar-container{
+    background-color: var(--moss-green);
+    
+    width: 200px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    padding-top: 10px;
+    padding-right: 10px;
+    border: 2px solid var(--moss-green);
+}
+
+.logo{
+    height: 100px;
+    margin-bottom: 50px;
+}
+
+.sidebar-button{
+    margin-top: 20px;
+
+    font-size: 16px;
+    border-radius: 0px 5px 5px 0px;
+}

@@ -1,0 +1,21 @@
+.searchbar {
+    height: 50px;
+    flex-shrink: 0;
+    display: flex;
+}
+
+.search-text-input {
+    flex-grow: 1;
+
+    padding: 10px;
+    margin-right: -5px;
+}
+
+.search-button {
+    background-color: var(--moss-green);
+
+    width: 60px;
+
+    border-radius: 0px 5px 5px 0px;
+    border: 1px solid;
+}
