@@ -12,7 +12,7 @@
 }
 
 .search-button {
-
+    background-color: var(--medium-green);
     width: 60px;
 
     border-radius: 0px 5px 5px 0px;
@@ -20,8 +20,8 @@
 }
 
 .search-button:hover{
-    background-color: var(--dark-green);
-    border-color: var(--dark-green)
+    background-color: var(--light-green);
+    border-color: var(--light-green)
 }
 
 .search-button:active{

@@ -14,8 +14,8 @@
 }
 
 .info-tag {
-  background-color: var(--medium-green);
-  color: var(--dark-green);
+  background-color: var(--dark-green);
+  color: var(--light-green);
 
   width: fit-content;
   height: fit-content;
@@ -24,12 +24,14 @@
   margin-top: 5px;
   margin-right: 5px;
 
+  font-weight: bold;
+
   border: 1px solid var(--medium-green);
   border-radius: 20px;
 }
 
 .info-tag:hover {
-  background-color: var(--humus);
+  background-color: var(--accent-color);
   color: var(--medium-green);
 
   border: 1px solid var(--medium-green);
@@ -46,6 +48,7 @@
   border: 1px solid var(--light-green);
   box-shadow: 0 0 10px var(--dark-green),
               inset 0 0 5px var(--dark-green);
+  filter:sepia(70%) saturate(200%) brightness(70%) contrast(120%);
   
 }
 

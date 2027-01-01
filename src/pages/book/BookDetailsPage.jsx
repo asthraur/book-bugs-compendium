@@ -1,10 +1,11 @@
-import { useParams } from 'react-router';
+import { useParams, Link } from 'react-router';
 import BookCover from '../../assets/example-book.png'
 import { SearchBar } from '../../components/SearchBar';
 import { Sidebar } from '../../components/Sidebar';
 import './BookDetailsPage.css'
 import { useEffect, useState } from 'react';
 import axios from 'axios';
+import { AuthorLink } from './AuthorLink';
 
 export function BookDetailsPage({ selectedResult }) {
 
@@ -14,16 +15,22 @@ export function BookDetailsPage({ selectedResult }) {
     const [series, setSeries] = useState(null);
     const [genres, setGenres] = useState([]);
 
+
     const [coverImg, setCoverImg] = useState(BookCover);
+
+
 
     useEffect(() => {
         const fetchWork = async () => {
             const response = await axios(`https://openlibrary.org/works/${workId}.json`);
             setWork(response.data);
+
         }
         fetchWork();
 
-    }, [work, workId])
+    }, [workId])
+
+
 
     useEffect(() => {
         if (selectedResult.cover_i) {
@@ -40,33 +47,13 @@ export function BookDetailsPage({ selectedResult }) {
                     const response = await axios(`https://openlibrary.org${work.genres[i].key}.json`);
                     currentGenres.push(response.data)
                     setGenres(currentGenres);
-                }, 1000 * i)
+                }, 2000 * i)
             }
         }
 
-        fetchGenres();
+
+        work && fetchGenres();
     }, [work])
-
-
-
-
-    console.log(work);
-
-    function toggleGenre() {
-        const currentGenres = [];
-        const fetchGenres = async () => {
-            for (let i = 0; i < work.genres.length; i++) {
-                setTimeout(async () => {
-                    const response = await axios(`https://openlibrary.org${work.genres[i].key}.json`);
-                    currentGenres.push(response.data)
-                    setGenres(currentGenres);
-                    console.log(genres)
-                }, 1000 * i)
-            }
-        }
-
-        fetchGenres();
-    }
 
     function toggleSeries() {
         const fetchSeries = async () => {
@@ -83,19 +70,24 @@ export function BookDetailsPage({ selectedResult }) {
         <div className="page-container">
             <Sidebar />
             <div className='page-content-container'>
-                {work &&
+                {work && (
                     <div className='book-details-container'>
                         <img className="book-cover-focus" src={coverImg} />
                         <div className='details-text'>
                             <div className='details-title'>{work.title}</div>
-                            <div className='details-author'>{selectedResult.author_name}</div>
+
+                            <div className='info-tags-container-focus'>
+                                {
+                                    selectedResult.author_key.map((authorId, index) => {
+                                        return (
+                                            <AuthorLink authorId={authorId} authorName={selectedResult.author_name[index]} />
+                                        );
+                                    })}
+                            </div>
                             <div className='normal-text'>{work.description.value ? work.description.value : work.description}
                             </div>
                             <div>
-                                <button
-                                    className='toggle-button'
-                                    onClick={toggleGenre}
-                                >Genre ⏷</button>
+                                <div className='details-subheading'>Genre</div>
                                 <div className='info-tags-container-focus'>
                                     {genres && genres.map((genre => {
                                         return (
@@ -124,7 +116,7 @@ export function BookDetailsPage({ selectedResult }) {
                             <div className='normal-text'>421 Pages</div>
                         </div>
                     </div>
-                }
+                )}
             </div>
         </div>
     );
