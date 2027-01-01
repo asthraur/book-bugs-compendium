@@ -1,5 +1,5 @@
 .sidebar-container{
-    background-color: var(--moss-green);
+    background-color: var(--dark-green);
     
     width: 200px;
     display: flex;
@@ -7,18 +7,36 @@
     align-items: center;
 
     padding-top: 10px;
-    padding-right: 10px;
-    border: 2px solid var(--moss-green);
+    padding-right: 10px;    
 }
 
 .logo{
-    height: 100px;
-    margin-bottom: 50px;
+    height: 80px;
+    margin: 10px;
 }
+
+.logo:hover{
+    filter: sepia(80%) saturate(200%) brightness(70%) hue-rotate(18deg);
+}
+
 
 .sidebar-button{
-    margin-top: 20px;
+    color: var(--warm-white);
+    background-color: var(--dark-green);
 
-    font-size: 16px;
+    margin-top: 20px;
+    width: 100%;
+
+    font-size: 18px;
+    line-height: 30px;
     border-radius: 0px 5px 5px 0px;
+
+    border-style: none;
 }
+
+.sidebar-button:hover{
+    background-color: var(--medium-green);
+    width: 120%;
+    
+}
+

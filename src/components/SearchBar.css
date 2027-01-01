@@ -12,10 +12,19 @@
 }
 
 .search-button {
-    background-color: var(--moss-green);
 
     width: 60px;
 
     border-radius: 0px 5px 5px 0px;
-    border: 1px solid;
+    border: 3px solid var(--medium-green);
+}
+
+.search-button:hover{
+    background-color: var(--dark-green);
+    border-color: var(--dark-green)
+}
+
+.search-button:active{
+    background-color: var(--accent-color);
+    border-color: var(--accent-color)
 }

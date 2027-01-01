@@ -1,17 +1,17 @@
 :root{
-  --moss-green: rgb(103, 96, 44);
-  --willow-green: rgb(186, 181, 123);
-  --honey-suckle: rgb(242, 181, 0);
-  --warm-white: rgb(249, 238, 242);
-  --dusty-green: rgb(173, 164, 71);
-  --pine-green: rgb(75, 70, 25);
+  --warm-white:rgb(226, 227, 182);
+
+  --light-green: rgb(157, 172, 86);
+  --medium-green: rgb(67, 96, 5);
+  --dark-green: rgb(28, 56, 0);
+
+  --accent-color: rgb(161, 153, 37);
+  
 }
-
-
 
 body {
     width: 100%;
-    background-color: var(--willow-green);
+    background-color: var(--warm-white);
 
     font-family: Candara;
     
@@ -26,27 +26,27 @@ input, select, button {
 input{
   background-color: var(--warm-white);
   border-radius: 5px;
-  border: 1px solid var(--moss-green);
+  border: 1px solid var(--dark-green);
 }
 
 input:focus{
   outline: none;
-  border: 1px solid var(--honey-suckle);
+  box-shadow: 0 0 10px var(--light-green),
+              inset 0 0 5px var(--light-green);
 }
 
 button{
-    color: var(--willow-green);
-    background-color: var(--moss-green);
-
-    padding: 10px;
-
-    border-style: none;
+  font-family: Amarante;
+  padding: 10px;
 }
 
 button:hover{
-    background-color: var(--willow-green);
-    color: var(--moss-green);
-    cursor: pointer;
+  cursor: pointer;
+}
+
+img{
+  filter:sepia(70%) saturate(200%) brightness(70%) contrast(120%);
+  
 }
 
 .link-styles{

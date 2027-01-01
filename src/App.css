@@ -14,8 +14,8 @@
 }
 
 .info-tag {
-  background-color: var(--pine-green);
-  color: var(--dusty-green);
+  background-color: var(--medium-green);
+  color: var(--dark-green);
 
   width: fit-content;
   height: fit-content;
@@ -24,15 +24,15 @@
   margin-top: 5px;
   margin-right: 5px;
 
-  border: 1px solid var(--pine-green);
+  border: 1px solid var(--medium-green);
   border-radius: 20px;
 }
 
 .info-tag:hover {
-  background-color: var(--honey-suckle);
-  color: var(--pine-green);
+  background-color: var(--humus);
+  color: var(--medium-green);
 
-  border: 1px solid var(--pine-green);
+  border: 1px solid var(--medium-green);
   cursor: pointer;
 }
 
@@ -43,5 +43,20 @@
 
 
   border-radius: 0px 10px 10px 0px;
-  border: 1px solid var(--pine-green);
+  border: 1px solid var(--light-green);
+  box-shadow: 0 0 10px var(--dark-green),
+              inset 0 0 5px var(--dark-green);
+  
+}
+
+.details-title{
+    color: var(--dark-green);
+    font-family: Amarante;
+    font-size: 40px;
+    font-weight: bold;
+}
+
+.normal-text{
+    font-size: 15px;
+    line-height: 25px;
 }

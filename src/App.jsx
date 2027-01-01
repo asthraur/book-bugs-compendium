@@ -2,7 +2,8 @@ import { Route, Routes } from 'react-router'
 import { useState } from 'react'
 import './App.css'
 import { Homepage } from './pages/home/Homepage'
-import { BookDetailsPage } from './pages/BookDetailsPage/BookDetailsPage'
+import { BookDetailsPage } from './pages/book/BookDetailsPage'
+import { AuthorsPage } from './pages/author/AuthorPage'
 
 
 function App() {
@@ -11,6 +12,7 @@ function App() {
   const [searchResults, setSearchResults] = useState(null);
 
   const [selectedResult, setSelectedResult] = useState(null);
+  
 
   return (
     <Routes>
@@ -28,6 +30,9 @@ function App() {
           selectedResult={selectedResult}
         />} 
       />
+      <Route path='/authors/:authorId' element={
+        <AuthorsPage /> } 
+     />
     </Routes>
   )
 }

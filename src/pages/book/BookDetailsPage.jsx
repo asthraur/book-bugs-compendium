@@ -14,6 +14,7 @@ export function BookDetailsPage({ selectedResult }) {
     const [series, setSeries] = useState(null);
     const [genres, setGenres] = useState([]);
 
+    const [coverImg, setCoverImg] = useState(BookCover);
 
     useEffect(() => {
         const fetchWork = async () => {
@@ -21,8 +22,33 @@ export function BookDetailsPage({ selectedResult }) {
             setWork(response.data);
         }
         fetchWork();
-        
-    }, [workId])
+
+    }, [work, workId])
+
+    useEffect(() => {
+        if (selectedResult.cover_i) {
+            setCoverImg(`https://covers.openlibrary.org/b/id/${selectedResult.cover_i}-L.jpg`)
+        }
+    }, [selectedResult])
+
+    useEffect(() => {
+
+        const currentGenres = [];
+        const fetchGenres = async () => {
+            for (let i = 0; i < work.genres.length; i++) {
+                setTimeout(async () => {
+                    const response = await axios(`https://openlibrary.org${work.genres[i].key}.json`);
+                    currentGenres.push(response.data)
+                    setGenres(currentGenres);
+                }, 1000 * i)
+            }
+        }
+
+        fetchGenres();
+    }, [work])
+
+
+
 
     console.log(work);
 
@@ -59,40 +85,40 @@ export function BookDetailsPage({ selectedResult }) {
             <div className='page-content-container'>
                 {work &&
                     <div className='book-details-container'>
-                        <img className="book-cover-focus" src={`https://covers.openlibrary.org/b/id/${work.covers[0]}-L.jpg`} />
+                        <img className="book-cover-focus" src={coverImg} />
                         <div className='details-text'>
                             <div className='details-title'>{work.title}</div>
                             <div className='details-author'>{selectedResult.author_name}</div>
                             <div className='normal-text'>{work.description.value ? work.description.value : work.description}
                             </div>
                             <div>
-                            <button
-                                className='toggle-button'
-                                onClick={toggleGenre}
-                            >Genre ⏷</button>
-                            <div className='info-tags-container-focus'>
-                                {genres && genres.map((genre => {
-                                    return (
-                                        <div className='info-tag'>{genre.name}</div>
-                                    );
-                                }))}
-                            </div>
+                                <button
+                                    className='toggle-button'
+                                    onClick={toggleGenre}
+                                >Genre ⏷</button>
+                                <div className='info-tags-container-focus'>
+                                    {genres && genres.map((genre => {
+                                        return (
+                                            <div className='info-tag'>{genre.name}</div>
+                                        );
+                                    }))}
+                                </div>
                             </div>
                             <div>
-                            <button
-                                className='toggle-button'
-                                onClick={toggleSeries}
-                            >Other Books from this series ⏷</button>
-                            <div
-                                className='other-books-container'
-                            >
-                                {series && series.entries.map((entry) => {
-                                    const cover = entry.picture.url.replace('-S', '-M');
-                                    return (
-                                        <img className='book-cover-overview' src={`${cover}`} />
-                                    );
-                                })}
-                            </div>
+                                <button
+                                    className='toggle-button'
+                                    onClick={toggleSeries}
+                                >Other Books from this series ⏷</button>
+                                <div
+                                    className='other-books-container'
+                                >
+                                    {series && series.entries.map((entry) => {
+                                        const cover = entry.picture.url.replace('-S', '-M');
+                                        return (
+                                            <img className='book-cover-overview' src={`${cover}`} />
+                                        );
+                                    })}
+                                </div>
                             </div>
                             <div className='details-subheading'>Details</div>
                             <div className='normal-text'>421 Pages</div>
